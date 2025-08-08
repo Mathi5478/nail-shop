@@ -1,0 +1,312 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nail Products Store</title>
+
+  <!-- EmailJS CDN -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init({
+        publicKey: "-ex06uLZCPYbgrwK1N-", // Replace with your real public key
+      });
+    })();
+  </script>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fffafc;
+    }
+
+    header {
+      background: navy;
+      color: white;
+      padding: 1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 1em;
+      gap: 1em;
+      justify-content: center;
+    }
+
+    .product {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      width: 200px;
+      padding: 1em;
+      text-align: center;
+    }
+
+    .product:hover{
+
+      border:1px solid black;
+    }
+
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    button {
+      background: orangered;
+      color: white;
+      border: none;
+      padding: 0.5em 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 0.5em;
+    }
+
+    .cart-popup {
+      display: none;
+      position: fixed;
+      top: 60px;
+      right: 20px;
+      background: white;
+      border: 2px solid orangered;
+      border-radius: 8px;
+      padding: 1em;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .cart-popup ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1em 0;
+    }
+
+    .cart-popup button {
+      margin-right: 0.5em;
+    }
+
+    #user-info-form {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      border: 2px solid orangered;
+      border-radius: 10px;
+      z-index: 20;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    #user-info-form input,
+    #user-info-form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>&#x1F528 Sai Nail Manufacturers</h1>
+    <h2></h2><h2></h2><h2></h2><h2></h2><h2></h2>
+    <button id="contect-btn" onclick="nextcontect()">Contact us</button>
+    <button id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="product-list" id="product-list">
+      <!-- Product items injected by JavaScript -->
+    </section>
+  </main>
+
+  <!-- Cart popup -->
+  <div class="cart-popup" id="cart-popup">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p>Total: ₹<span id="cart-total">0</span></p>
+    <button onclick="placeOrder()">Order Now</button>
+    <button onclick="closeCart()">Close</button>
+  </div>
+
+  <!-- User Info Form -->
+  <div id="user-info-form">
+    <h3>Enter Your Details</h3>
+    <label for="user-phone">Phone Number:</label>
+    <input type="tel" id="user-phone" placeholder="e.g. 9876543210" required>
+
+    <label for="user-address">Address:</label>
+    <textarea id="user-address" rows="4" placeholder="Your full delivery address" required></textarea>
+
+    <button onclick="submitUserInfo()">Submit</button>
+    <button onclick="document.getElementById('user-info-form').style.display='none'">Cancel</button>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Steel Nails", price: 350, image: "steel.jpg" },
+      { id: 2, name: "IRON Nails", price: 290, image: "iron.jpg" },
+      { id: 3, name: "Special Nails", price: 320, image: "normal.jpg" },
+      { id: 4, name: "Small Iron Nails",price: 260,image: "small.jpg" },
+      { id: 5, name: "Q2 IRON Nails",price: 250, image: "normal2.jpg" },
+      { id: 6, name: "Big Iron Nails",price: 330, image: "big.jpg" },
+      { id: 7, name: "OIL Iron Nails",price: 310, image: "oil.jpg" },
+      { id: 8, name: "Customize Iron Nails",price: 355, image: "images.jpg" },
+    
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const productList = document.getElementById("product-list");
+      products.forEach(product => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/200x150?text=No+Image'" />
+          <h3>${product.name}</h3>
+          <p>₹${product.price.toFixed(2)} per KG</p>
+          <label for="size-${product.id}">Choose a Size:</label>
+          <select id="size-${product.id}" name="size">
+            <option value="1in">1 inch</option>
+            <option value="2in">2 inch</option>
+            <option value="3in">3 inch</option>
+            <option value="4in">4 inch</option>
+            <option value="5in">5 inch</option>
+          
+          </select>
+          <br><br>
+          <label for="kg-${product.id}">Choose KG:</label>
+          <select id="kg-${product.id}" name="kg">
+            <option value="1">1 kg</option>
+            <option value="2">2 kg</option>
+            <option value="3">3 kg</option>
+            <option value="5">5 kg</option>
+            <option value="10">10 kg</option>
+            <option value="50">50 kg</option>
+          </select>
+          <br><br>
+          <button onclick="addToCart(${product.id})">Add to Cart</button>
+        `;
+        productList.appendChild(div);
+      });
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const size = document.getElementById(`size-${productId}`).value;
+      const kg = parseInt(document.getElementById(`kg-${productId}`).value);
+      const total = product.price * kg;
+
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.kg += kg;
+        existing.total += total;
+      } else {
+        cart.push({ ...product, size, kg, total });
+      }
+
+      document.getElementById("cart-count").innerText = cart.length;
+      updateCartPopup();
+    }
+
+    function updateCartPopup() {
+      const cartItems = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+      cartItems.innerHTML = "";
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          ${item.name} - ${item.size}, ${item.kg}kg - ₹${item.total.toFixed(2)}
+          <button onclick="removeItem(${index})">❌</button>
+        `;
+        cartItems.appendChild(li);
+        total += item.total;
+      });
+
+      cartTotal.textContent = total.toFixed(2);
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      document.getElementById("cart-count").innerText = cart.length;
+      updateCartPopup();
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      document.getElementById("user-info-form").style.display = "block";
+    }
+
+    function submitUserInfo() {
+      const phone = document.getElementById("user-phone").value.trim();
+      const address = document.getElementById("user-address").value.trim();
+
+      if (!phone || !address) {
+        alert("Please fill in both phone and address.");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.total, 0);
+      const orderDetails = cart.map(item =>
+        `${item.name} - ${item.size}, ${item.kg}kg - ₹${item.total.toFixed(2)}`
+      ).join('\n');
+
+      const message = `Order Details:\n\n${orderDetails}\n\nTotal: ₹${total.toFixed(2)}\n\nPhone: ${phone}\nAddress: ${address}\nDate: ${new Date().toLocaleString()}`;
+
+      emailjs.send("service_ujal9am", "template_xj8i2bh", {
+        to_email: "-mathiproject539@gmail.com-",
+        message: message
+      }).then(() => {
+        alert("✅ Order placed and sent to email!");
+        cart = [];
+        document.getElementById("cart-count").innerText = "0";
+        updateCartPopup();
+        closeCart();
+        document.getElementById("user-info-form").style.display = "none";
+        document.getElementById("user-phone").value = '';
+        document.getElementById("user-address").value = '';
+      }).catch((error) => {
+        console.error("Email sending error:", error);
+        alert("❌ Failed to send email. Please try again.");
+      });
+    }
+
+    function closeCart() {
+      document.getElementById("cart-popup").style.display = "none";
+    }
+
+    document.getElementById("cart-btn").addEventListener("click", () => {
+      const popup = document.getElementById("cart-popup");
+      popup.style.display = popup.style.display === "block" ? "none" : "block";
+    });
+
+    renderProducts();
+
+    function nextcontect(){
+      window.location.href="contect.html";
+    }
+  </script>
+</body>
+</html>

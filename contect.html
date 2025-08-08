@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us</title>
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    header {
+      background: navy;
+      color: white;
+      padding: 20px;
+      font-size: 25px;
+      text-align: center;
+      animation: slideDown 1s ease;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .contact-card {
+      background: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1 1 300px;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin: 10px;
+      font-size: 30px;
+      color: orange;
+      transition: color 0.3s;
+    }
+
+    .contact-links a:hover {
+      color: #0056b3;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 250px;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    .company-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      animation: zoomIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideDown {
+      from {transform: translateY(-20px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(0.9); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    @media screen and (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+
+    button {
+      background: orangered;
+      color: white;
+      border: none;
+      padding: 0.5em 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 0.5em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Contact Us</h1>
+  <button  onclick="nexthome()">Home</button>
+</header>
+
+<div class="container">
+  <!-- Contact Links -->
+  <div class="contact-card">
+    <h2>Connect with us</h2>
+    <div class="contact-links">
+      <a href="https://wa.me/9190000809" target="_blank"><i class="fab fa-whatsapp "></i> 97900 00809</a>
+      <br>
+      <a href="https://instagram.com/m_tech_off" target="_blank"><i class="fab fa-instagram"></i> Sai Fasteners</a>
+      <a href="https://facebook.com/sai_nail_shop" target="_blank"><i class="fab fa-facebook"></i>Sai Fasteners</a>
+    </div>
+  </div>
+
+  <!-- Google Map -->
+  <div class="contact-card map-container">
+    <h2>Our Location</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d405.6481609701495!2d79.0153536604921!3d12.962436528428038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad6aa1c6975f19%3A0x4884dcaaf48c7d3!2sFJS%20Chicken%20shop%20And%20Fast%20Food!5e1!3m2!1sen!2sin!4v1754560889849!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+
+    </iframe>
+  </div>
+
+  <!-- Company Image -->
+  <div class="contact-card">
+    <h2>Our Company</h2>
+    <img src="companyid.jpg" alt="Company" class="company-image">
+  </div>
+</div>
+<script>
+function nexthome(){
+      window.location.href="index.html";
+    }  
+</script>
+</body>
+</html>
